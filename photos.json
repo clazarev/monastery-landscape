@@ -1,0 +1,26 @@
+[
+  {
+    "src": "assets/front.jpg",
+    "ru": "Лицевая сторона в раме",
+    "en": "Front in frame",
+    "el": "Κύρια όψη με κορνίζα"
+  },
+  {
+    "src": "assets/signature.jpg",
+    "ru": "Подпись и дата внизу справа",
+    "en": "Signature and date, lower right",
+    "el": "Υπογραφή και χρονολογία κάτω δεξιά"
+  },
+  {
+    "src": "assets/title.jpg",
+    "ru": "Оборот. Надпись с названием",
+    "en": "Reverse, title inscription",
+    "el": "Πίσω όψη, επιγραφή τίτλου"
+  },
+  {
+    "src": "assets/number.jpg",
+    "ru": "Оборот. Отметка «92»",
+    "en": "Reverse, mark “92”",
+    "el": "Πίσω όψη, αριθμός «92»"
+  }
+]
