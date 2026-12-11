@@ -28,7 +28,12 @@ for i, lang in enumerate(languages):
             for key, label in [('illustration',t('Иллюстрация','Illustration','Εικόνα')),('result',t('Ведомость результатов','Results sheet','Πίνακας αποτελεσμάτων'))]:
                 if r.get(key):
                     extras+=f' · <a href="{field(r,key)}">{label} ↗</a>'
-            parts.append(f'<article class="entry"><h3>{field(r,"title")}</h3><p>{field(r,lang)}</p><a href="{field(r,"url")}">{t("Открыть источник","View source","Δείτε την πηγή")} ↗</a>{extras}</article>')
+            illustration = ''
+            if figure := r.get('figure'):
+                src = field(figure, 'src')
+                caption = field(figure, 'caption')
+                illustration = f'<figure class="entry-photo"><button class="photo" data-photo="{src}"><img src="{src}" alt="{caption}" loading="lazy"></button><figcaption>{caption}</figcaption></figure>'
+            parts.append(f'<article class="entry"><h3>{field(r,"title")}</h3>{illustration}<p>{field(r,lang)}</p><a href="{field(r,"url")}">{t("Открыть источник","View source","Δείτε την πηγή")} ↗</a>{extras}</article>')
         return '<div class="entries">'+''.join(parts)+'</div>'
     links=''.join(f'<a href="#{key}">{val}</a>' for key,val in sections.items())
     switch=''.join(f'<a lang="{l}" hreflang="{l}" href="{f}" '+('aria-current="page"' if l==lang else '')+f'>{l.upper()}</a>' for l,f in zip(languages,files))
